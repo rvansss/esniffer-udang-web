@@ -29,11 +29,14 @@ Gunakan relative import `.ts` untuk graph yang berjalan langsung melalui Node. H
 
 ## Menyiapkan perubahan
 
-1. Buat branch `codex/<deskripsi>` atau konvensi tim yang disepakati.
-2. Pertahankan perubahan perilaku terpisah dari rename/pemindahan besar agar diff dapat ditinjau.
-3. Untuk fitur database baru, tambah migration baru; jangan mengedit migration yang sudah diterapkan. Restrukturisasi folder tidak membutuhkan migration baru.
-4. Jalankan pemeriksaan yang relevan pada handbook testing, lalu tulis hasil dan keterbatasan verifikasi di PR.
-5. Perbarui panduan dan contoh konfigurasi ketika perilaku/setup berubah.
+Repository utama proyek ini adalah `https://github.com/rvansss/esniffer-udang-web` (dipakai langsung sebagai remote `origin` untuk clone, push branch, dan Pull Request — tidak menggunakan alur fork/upstream).
+
+1. Pastikan remote `origin` mengarah ke `https://github.com/rvansss/esniffer-udang-web.git` dan tarik pembaruan terbaru dari `origin/main`.
+2. Buat branch `feat/<deskripsi>`, `fix/<deskripsi>`, atau `codex/<deskripsi>` sesuai konvensi tim, lalu push langsung ke `origin`.
+3. Pertahankan perubahan perilaku terpisah dari rename/pemindahan besar agar diff dapat ditinjau.
+4. Untuk fitur database baru, tambah migration baru; jangan mengedit migration yang sudah diterapkan. Restrukturisasi folder tidak membutuhkan migration baru.
+5. Jalankan pemeriksaan yang relevan pada handbook testing, lalu tulis hasil dan keterbatasan verifikasi di PR.
+6. Perbarui panduan dan contoh konfigurasi ketika perilaku/setup berubah.
 
 CI menjalankan lint, typecheck, unit, DB/API, HTTP smoke, pemeriksaan repository/import/dokumentasi, dan Docker build dua target. Browser, MQTT dan TLS dijalankan ketika prasyarat environment tersedia.
 

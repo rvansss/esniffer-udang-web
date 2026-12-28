@@ -12,6 +12,8 @@ Berkas ini dibaca agen AI (Claude Code, Codex, Cursor, dll.) sebelum mengubah re
 | Pengujian | [handbook/testing.md](handbook/testing.md) |
 | UI, token, komponen | [handbook/design-system.md](handbook/design-system.md) — untuk dashboard v2 terutama §4.3–§4.4, §5.5, §8.5, §11.3–§11.5.1, §12.4, §19.4 |
 
+Repository utama (`origin`) adalah `https://github.com/rvansss/esniffer-udang-web` (clone, push, dan PR langsung ke repo ini; tidak menggunakan fork).
+
 Next.js di repo ini (v16) bisa berbeda dari data latih: periksa `node_modules/next/dist/docs/` sebelum memakai API Next yang tidak pasti.
 
 ## Aturan UI dashboard v2 (`/chamber/[chamberId]`, `/batches`, `/batches/new`, `/batches/[batchId]/edit`)

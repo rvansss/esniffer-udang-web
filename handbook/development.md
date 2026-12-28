@@ -12,7 +12,11 @@ Jalankan seluruh perintah dari root repository. Gunakan `npm ci` agar versi meng
 
 ## Instalasi
 
+Clone dan sinkronkan langsung dari repository utama `https://github.com/rvansss/esniffer-udang-web` (sebagai `origin`, tanpa fork):
+
 ```sh
+git clone https://github.com/rvansss/esniffer-udang-web.git
+cd esniffer-udang-web
 npm ci
 ```
 
