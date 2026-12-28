@@ -208,6 +208,7 @@ export default function StageEditForm({
                 max={120}
                 inputMode="numeric"
                 readOnly={running}
+                placeholder={t("wizard.measure.example", { value: "5" })}
                 value={form.durationMinutes}
                 onChange={(e) => {
                   const durationMinutes = e.target.value;
@@ -234,6 +235,7 @@ export default function StageEditForm({
                 step="any"
                 lang="en"
                 inputMode="decimal"
+                placeholder={t("wizard.measure.example", { value: "27.5" })}
                 value={form.mean}
                 onChange={(e) => {
                   const mean = e.target.value;
@@ -260,6 +262,7 @@ export default function StageEditForm({
                   <input
                     type="text"
                     maxLength={MAX_PHOTO_CAPTION_LENGTH}
+                    placeholder={t("wizard.measure.example", { value: "suhu-udang1-tahap1-sr" })}
                     value={photo.caption}
                     onChange={(e) => {
                       const caption = e.target.value;

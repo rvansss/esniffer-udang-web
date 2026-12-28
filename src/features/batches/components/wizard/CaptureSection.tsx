@@ -104,6 +104,7 @@ export default function CaptureSection({
               min={1}
               max={120}
               inputMode="numeric"
+              placeholder={t("wizard.measure.example", { value: "5" })}
               value={form.durationMinutes}
               onChange={(e) => onChange({ durationMinutes: e.target.value })}
               className={INPUT}

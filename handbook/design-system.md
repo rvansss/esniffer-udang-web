@@ -310,11 +310,11 @@ Satu warna per sensor, dipakai sama di garis grafik, latar dan garis atas kartu,
 | --- | --- | --- | --- | --- | --- |
 | MQ-137 / amonia (NH₃) | `.c-mq137` | `#00996f` / `#1fb488` | `#d9f0e8` / rona 8% | `#00644a` / `#6fd9b6` | `#ffffff` / `#0c0e12` |
 | MQ-136 / hidrogen sulfida (H₂S) | `.c-mq136` | `#ad4c98` / `#d084b8` (magenta-ungu) | `#f6e1f0` / rona 8% | `#7d2f6c` / `#eab0dc` | `#ffffff` / `#0c0e12` |
-| MQ-4 / metana (CH₄) | `.c-mq4` | `#475569` / `#94a3b8` (slate) | `#e3e8ef` / rona 8% | `#334155` / `#c4cdd9` | `#ffffff` / `#0c0e12` |
-| DHT22 / suhu | `.c-temp` | `#c26f00` / `#e3a03a` (oranye) | `#f8eacb` / rona 8% | `#7a4b00` / `#f5c46e` | `#ffffff` / `#0c0e12` |
+| MQ-4 / metana (CH₄) | `.c-mq4` | `#c26f00` / `#e3a03a` (oranye) | `#f8eacb` / rona 8% | `#7a4b00` / `#f5c46e` | `#ffffff` / `#0c0e12` |
+| DHT22 / suhu | `.c-temp` | `#634ce0` / `#9483fa` (indigo-violet) | `#ebe7fc` / rona 8% | `#432ea8` / `#c2b8ff` | `#ffffff` / `#0c0e12` |
 | DHT22 / kelembapan | `.c-hum` | `#0072b2` / `#3c9be0` | `#dcebf5` / rona 8% | `#00548a` / `#8cc8f2` | `#ffffff` / `#0c0e12` |
 
-"Rona 8%" = `color-mix(in srgb, var(--c) 8%, var(--nav))`, satu aturan untuk kelima sensor di tema gelap (§4.3). Kontras gelap: `--tx2` di atas `--t` ≥ 8,9:1, `--ic` di atas `--c` ≥ 6,4:1.
+"Rona 8%" = `color-mix(in srgb, var(--c) 8%, var(--nav))`, satu aturan untuk kelima sensor di tema gelap (§4.3). Kontras gelap: `--tx2` di atas `--t` ≥ 8,9:1, `--ic` di atas `--c` ≥ 6,3:1.
 
 `--c` adalah warna komponen grafis (garis, border, isi tombol terpilih); teks kecil memakai `--tx2` agar kontras teks ≥ 4,5:1 (terendah 6,0:1 pada palet ini). `--ic` terang dibuat putih untuk semua sensor atas permintaan pemilik produk, sehingga teks "Di grafik" pada MQ-137 (≈ 3,6:1) dan MQ-136 hanya memenuhi kontras teks tebal/besar; jangan memakai `--ic` di atas `--c` untuk teks reguler 12 px. Warna sensor tidak dipakai untuk status; status memakai token status dan selalu disertai teks (§13.4, §14).
 
@@ -674,7 +674,7 @@ State `pressed/active` saat tombol ditekan belum mempunyai resep global. State _
   - ≥ 1360 px: satu baris; judul dipotong "…" (teks penuh di `title`).
 - **Chip koneksi** selalu titik + teks: `Terhubung` (hijau), `Terputus · {tanggal jam} WIB` (merah), `Status perangkat tidak diketahui`/`Belum ada perangkat terpasang` (netral); ONLINE tetapi data > 15 dtk ditulis netral `Terhubung · tanpa data baru`. Banner "Perangkat terputus sejak …" sudah dihapus karena mengulang chip.
 - **Banner** (`panel-banners.ts`): hanya server bermasalah (degraded), pesan ingest ditolak, dan kegagalan DHT.
-- **Riwayat** (`HistoryBar`): banner Info teal (`--info*`, bukan kuning Warning agar tidak mirip kartu Suhu); pemilih rentang tanggal + jam (§11.4.3), Sebelumnya/Berikutnya menggeser satu rentang, "Kembali ke terkini". State URL: `range`, `sensor`, `view`, `mode`, `start`, `end` (rentang khusus; `end` hanya sah bila > `start`; mengganti `range` atau kembali ke terkini menghapus `end`).
+- **Riwayat** (`HistoryBar`): banner Info teal (`--info*`, bukan kuning Warning agar tidak mirip kartu MQ-4); pemilih rentang tanggal + jam (§11.4.3), Sebelumnya/Berikutnya menggeser satu rentang, "Kembali ke terkini". State URL: `range`, `sensor`, `view`, `mode`, `start`, `end` (rentang khusus; `end` hanya sah bila > `start`; mengganti `range` atau kembali ke terkini menghapus `end`).
 - **Tile** (`StatTiles`): Terakhir, Terendah, Tertinggi (keterangan waktu "Rabu, 7 Okt 2026 13:14:30 WIB"), Rata-rata ("Dari N titik data"), Perubahan (%, "Dibanding awal rentang"); keterangan boleh dua baris, tidak dipotong.
 - **Grafik**: legenda satu baris di atas kanvas, ditutup ikon info (`ChartGapsInfo`, toggletip: tombol ikon 40 px tanpa teks dengan `aria-label`/`title`, klik membuka catatan "—"/garis terputus/titik tunggal, Esc atau klik di luar menutup); tinggi kanvas `clamp(240px, round(down, 100dvh − 680px, 8px), 416px)` agar grafik + sumbu waktu muat satu layar 1920 × 1080, 300 px di ponsel.
 - Teks yang bergantung pada jam baru ditulis setelah hidrasi (`useHydrated`).
@@ -758,7 +758,7 @@ Pengganti kontrol bawaan browser. Semuanya di `src/components/ui/`.
 - Penampil **tidak menutup seluruh layar**, termasuk di ponsel: lebar `100vw − 32px`, tinggi mengikuti foto (foto maks. 60% tinggi layar, dialog maks. 80%), latar tetap terlihat, tutup lewat ×, Esc, atau ketuk latar. Jangan memakai `h-[100dvh]` atau `h-[calc(100dvh-…)]` untuk dialog.
 - Kartu foto di bawah 768 px: miniatur dan aksi sebaris, caption selebar kartu; jangan menaruh miniatur sendirian pada satu baris.
 
-**Label dan contoh isian.** Setiap kolom punya label yang terlihat di semua lebar. Baris berbentuk tabel (mis. foto udang tahap 4–5) menyembunyikan judul kolom di bawah 768 px, jadi tiap kolom membawa label sendiri (`md:hidden`) — `aria-label` saja tidak cukup karena tidak terlihat. Kolom angka memakai placeholder contoh lewat `t("wizard.measure.example")` dengan titik desimal; placeholder hilang saat diketik, sehingga tidak pernah menjadi satu-satunya petunjuk.
+**Label dan contoh isian.** Setiap kolom punya label yang terlihat di semua lebar. Baris berbentuk tabel (mis. foto udang tahap 4–5) menyembunyikan judul kolom di bawah 768 px, jadi tiap kolom membawa label sendiri (`md:hidden`) — `aria-label` saja tidak cukup karena tidak terlihat. Pola placeholder harus seragam di dalam satu form (jangan mencampur contoh dan perintah) dengan kontras terbaca (`placeholder:text-[var(--mu)]` pada `INPUT` v2): form input data memakai contoh isian lewat `t("wizard.measure.example")` (titik desimal untuk angka), sedangkan form autentikasi (login) memakai pola instruksi paralel (`Masukkan email`, `Masukkan kata sandi`) karena kolom kata sandi tidak boleh memakai contoh nilai maupun titik `••••`. Placeholder hilang saat diketik, sehingga tidak pernah menjadi satu-satunya petunjuk.
 
 ### 11.5 Pasangan data detail batch
 
@@ -1460,3 +1460,5 @@ Nilai bawaan spacing, breakpoint, typography, radius, blur, dan animasi diperiks
 | 1.56  | 24 Desember 2026 | Istilah disamakan dengan dashboard: Terendah/Tertinggi, tahap, kelompok, ruang deteksi (glossary) |
 | 1.57  | 24 Desember 2026 | Hasil: teks berulang dibuang, satuan di belakang angka, desimal sama dengan dashboard (§11.5) |
 | 1.58  | 24 Desember 2026 | Dialog maks. 80% tinggi layar dan `ChoiceModal` pengganti `window.confirm` (§11.6); kolom Aksi menempel (§11.5.2); baris pengukuran mengikuti lebar kartu; `Icon` selalu `shrink-0` |
+| 1.59  | 28 Desember 2026 | Palet sensor v2 diperbarui: MQ-4 mengambil oranye-amber milik Suhu sebelumnya (`#c26f00` / `#e3a03a`), Suhu memakai Electric Violet / Indigo berbasis IBM Colorblind Safe `#785EF0` (`#634ce0` / `#9483fa`) (§5.5, `theme.css`) |
+| 1.60  | 28 Desember 2026 | Konsistensi placeholder lintas halaman: form login memakai pola instruksi paralel (`Masukkan email`, `Masukkan kata sandi`) tanpa mencampur contoh dan perintah, kolom data wizard dan detail kelompok memakai placeholder contoh (`Contoh: …`), dan `INPUT` v2 menetapkan `placeholder:text-[var(--mu)]` (§11.4.7) |

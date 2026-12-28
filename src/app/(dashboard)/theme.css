@@ -46,7 +46,7 @@
   /* Isi area grafik (opasitas) dan garis banner peringatan. */
   --aro: 0.14;
   --wbd: #ca9a17;
-  /* Info (teal tema): banner mode riwayat. Bukan kuning agar tidak mirip kartu Suhu. */
+  /* Info (teal tema): banner mode riwayat. Bukan kuning agar tidak mirip kartu MQ-4. */
   --infobg: #ccfbf1;
   --infobd: #0f766e;
   --infotx: #0f766e;
@@ -129,8 +129,8 @@
 /* Warna sensor: `--c` garis, `--t` latar kartu, `--tx2` teks, `--ic` di atas `--c`. */
 .v2 .c-mq137 { --c: #00996f; --t: #d9f0e8; --tx2: #00644a; --ic: #ffffff; }
 .v2 .c-mq136 { --c: #ad4c98; --t: #f6e1f0; --tx2: #7d2f6c; --ic: #ffffff; }
-.v2 .c-mq4 { --c: #475569; --t: #e3e8ef; --tx2: #334155; --ic: #ffffff; }
-.v2 .c-temp { --c: #c26f00; --t: #f8eacb; --tx2: #7a4b00; --ic: #ffffff; }
+.v2 .c-mq4 { --c: #c26f00; --t: #f8eacb; --tx2: #7a4b00; --ic: #ffffff; }
+.v2 .c-temp { --c: #634ce0; --t: #ebe7fc; --tx2: #432ea8; --ic: #ffffff; }
 .v2 .c-hum { --c: #0072b2; --t: #dcebf5; --tx2: #00548a; --ic: #ffffff; }
 
 /*
@@ -144,8 +144,8 @@
 }
 :root[data-v2-theme="dark"] .v2 .c-mq137 { --c: #1fb488; --tx2: #6fd9b6; }
 :root[data-v2-theme="dark"] .v2 .c-mq136 { --c: #d084b8; --tx2: #eab0dc; }
-:root[data-v2-theme="dark"] .v2 .c-mq4 { --c: #94a3b8; --tx2: #c4cdd9; }
-:root[data-v2-theme="dark"] .v2 .c-temp { --c: #e3a03a; --tx2: #f5c46e; }
+:root[data-v2-theme="dark"] .v2 .c-mq4 { --c: #e3a03a; --tx2: #f5c46e; }
+:root[data-v2-theme="dark"] .v2 .c-temp { --c: #9483fa; --tx2: #c2b8ff; }
 :root[data-v2-theme="dark"] .v2 .c-hum { --c: #3c9be0; --tx2: #8cc8f2; }
 
 .v2 {

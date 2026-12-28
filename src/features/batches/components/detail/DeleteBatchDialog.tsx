@@ -95,6 +95,7 @@ export default function DeleteBatchDialog({
             <input
               id={inputId}
               type="text"
+              placeholder={batchId}
               value={typed}
               onChange={(e) => setTyped(e.target.value)}
               disabled={phase === "busy"}

@@ -29,7 +29,7 @@ export default function DepartureStage({ values, errors, change, photos }: Stage
           label={t("wizard.field.coolerDeparture")}
           warning={coolerTempWarning(values.coolerDeparture) ? t("wizard.warn.cooler") : null}
         />
-        <WizardField {...field("departureLocation")} label={t("wizard.field.departureLocation")} />
+        <WizardField {...field("departureLocation")} example={t("wizard.example.departureLocation")} label={t("wizard.field.departureLocation")} />
         <WizardField
           id="sourceType"
           value={values.sourceType}
@@ -42,9 +42,9 @@ export default function DepartureStage({ values, errors, change, photos }: Stage
             ["farm", t("wizard.source.farm")],
           ]}
         />
-        <WizardField {...field("marketSource")} wide label={t("wizard.field.marketSource")} />
-        <WizardField {...field("buyerName")} label={t("wizard.field.buyerName")} />
-        <WizardField {...field("buyerEmail")} type="email" optional label={t("wizard.field.buyerEmail")} />
+        <WizardField {...field("marketSource")} wide example={t("wizard.example.marketSource")} label={t("wizard.field.marketSource")} />
+        <WizardField {...field("buyerName")} example={t("wizard.example.buyerName")} label={t("wizard.field.buyerName")} />
+        <WizardField {...field("buyerEmail")} type="email" optional example="nama@email.com" label={t("wizard.field.buyerEmail")} />
       </div>
       {photos && (
         <BatchPhotoPicker

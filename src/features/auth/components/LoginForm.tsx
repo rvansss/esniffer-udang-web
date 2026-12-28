@@ -138,7 +138,7 @@ export function LoginForm() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             readOnly={isSubmitting}
-            placeholder="nama@email.com"
+            placeholder="Masukkan email"
             aria-invalid={missing.email && !email.trim()}
             aria-describedby={
               missing.email && !email.trim() ? "email-error" : undefined
@@ -168,6 +168,7 @@ export function LoginForm() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               readOnly={isSubmitting}
+              placeholder="Masukkan kata sandi"
               aria-invalid={missing.password && !password}
               aria-describedby={
                 missing.password && !password ? "password-error" : undefined
