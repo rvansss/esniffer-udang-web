@@ -30,7 +30,7 @@ export default function DashboardHead({ chamberName, deviceName, isLoaded }: Das
       title={t("page.title")}
       subtitle={subtitle}
       action={
-        <Link href="/" className={BUTTON}>
+        <Link href="/chambers" className={BUTTON}>
           <Icon name="grid" size={CONTROL_ICON} />
           <span>{t("page.allChambers")}</span>
         </Link>

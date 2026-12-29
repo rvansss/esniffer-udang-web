@@ -208,6 +208,20 @@
   overflow: hidden;
 }
 
+/* Samakan latar root/body dengan kanvas v2 agar transisi rute dan overscroll
+   tidak memunculkan kilatan latar putih/hitam bawaan browser. */
+:root:has(.v2),
+:root:has(.v2) body {
+  background: #d5dee8;
+  color: #0f172a;
+}
+
+:root[data-v2-theme="dark"]:has(.v2),
+:root[data-v2-theme="dark"]:has(.v2) body {
+  background: #0c0e12;
+  color: #e6e9ee;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .v2 *,
   .v2 *::before,

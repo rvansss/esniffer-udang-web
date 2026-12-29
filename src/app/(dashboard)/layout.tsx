@@ -24,8 +24,8 @@ const mono = localFont({
 });
 
 /**
- * Shell dashboard v2: navbar, token warna, dan font v2 hanya berlaku di route
- * group ini, sehingga `/`, `/batches`, dan `/login` tidak berubah.
+ * Shell dashboard v2: navbar, token warna, dan font v2 berlaku di seluruh
+ * halaman aplikasi (termasuk `/`), terpisah dari `(auth)` (`/login`).
  */
 export default function DashboardLayout({
   children,

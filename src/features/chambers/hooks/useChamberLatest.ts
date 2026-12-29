@@ -97,10 +97,19 @@ export function useChamberLatest(
         ? "CH-02"
         : chamberParam;
 
-  const [data, setData] = useState<ChamberLatestResponse | null>(null);
-  const [requestState, setRequestState] = useState<RequestState>("idle");
-  const [isDegraded, setIsDegraded] = useState(false);
-  const [error, setError] = useState<Error | null>(null);
+  const [held, setHeld] = useState<{
+    chamberId: string | null;
+    data: ChamberLatestResponse | null;
+    requestState: RequestState;
+    isDegraded: boolean;
+    error: Error | null;
+  }>({
+    chamberId: resolvedChamberId,
+    data: null,
+    requestState: "idle",
+    isDegraded: false,
+    error: null,
+  });
 
   const backoffRef = useRef(initialIntervalMs);
   const timerRef = useRef<NodeJS.Timeout | null>(null);
@@ -135,10 +144,13 @@ export function useChamberLatest(
       if (!resolvedChamberId || isPollingHaltedRef.current) return;
 
       if (isInitial) {
-        setData(null);
-        setRequestState("loading");
-        setIsDegraded(false);
-        setError(null);
+        setHeld({
+          chamberId: resolvedChamberId,
+          data: null,
+          requestState: "loading",
+          isDegraded: false,
+          error: null,
+        });
       }
 
       // Increment request ID to guard against out-of-order race conditions
@@ -158,7 +170,17 @@ export function useChamberLatest(
       }, timeoutMs);
 
       if (!isInitial) {
-        setRequestState((prev) => (prev === "idle" ? "loading" : prev));
+        setHeld((prev) =>
+          prev.chamberId !== resolvedChamberId || prev.requestState === "idle"
+            ? {
+                chamberId: resolvedChamberId,
+                data: prev.chamberId === resolvedChamberId ? prev.data : null,
+                requestState: "loading",
+                isDegraded: prev.chamberId === resolvedChamberId ? prev.isDegraded : false,
+                error: prev.chamberId === resolvedChamberId ? prev.error : null,
+              }
+            : prev,
+        );
       }
 
       try {
@@ -177,8 +199,13 @@ export function useChamberLatest(
         if (res.status === 401) {
           // Halting poller on 401 Unauthorized
           isPollingHaltedRef.current = true;
-          setRequestState("error");
-          setError(new Error("Unauthorized session. Please login."));
+          setHeld((prev) => ({
+            chamberId: resolvedChamberId,
+            data: prev.chamberId === resolvedChamberId ? prev.data : null,
+            requestState: "error",
+            isDegraded: false,
+            error: new Error("Unauthorized session. Please login."),
+          }));
           router.push("/login");
           return;
         }
@@ -194,10 +221,13 @@ export function useChamberLatest(
         // Guard check again
         if (reqId !== activeReqIdRef.current) return;
 
-        setData(json.data);
-        setRequestState("success");
-        setIsDegraded(false);
-        setError(null);
+        setHeld({
+          chamberId: resolvedChamberId,
+          data: json.data,
+          requestState: "success",
+          isDegraded: false,
+          error: null,
+        });
         lastFetchTimeRef.current = Date.now();
 
         // Reset exponential backoff on success
@@ -214,13 +244,17 @@ export function useChamberLatest(
 
         const errorObj =
           err instanceof Error ? err : new Error("Network error");
-        setError(errorObj);
-        setRequestState("error");
 
-        // If we previously had data, retain it but mark degraded/stale
-        setData((prev) => {
-          if (prev) setIsDegraded(true);
-          return prev;
+        // If we previously had data for this chamber, retain it but mark degraded/stale
+        setHeld((prev) => {
+          const ownData = prev.chamberId === resolvedChamberId ? prev.data : null;
+          return {
+            chamberId: resolvedChamberId,
+            data: ownData,
+            requestState: "error",
+            isDegraded: ownData !== null,
+            error: errorObj,
+          };
         });
 
         // Exponential backoff up to maxIntervalMs
@@ -287,11 +321,13 @@ export function useChamberLatest(
     };
   }, [resolvedChamberId, initialIntervalMs, cleanup]);
 
+  // Saat berpindah chamber, data chamber sebelumnya tidak pernah tampil walau satu frame.
+  const own = held.chamberId === resolvedChamberId ? held : null;
   return {
-    data,
-    requestState,
-    isDegraded,
-    error,
+    data: own?.data ?? null,
+    requestState: own ? own.requestState : resolvedChamberId ? "loading" : "idle",
+    isDegraded: own?.isDegraded ?? false,
+    error: own?.error ?? null,
     resolvedChamberId,
     refetch,
   };

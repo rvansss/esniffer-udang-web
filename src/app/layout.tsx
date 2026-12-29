@@ -16,8 +16,9 @@ export const metadata: Metadata = {
 
 /**
  * Root layout: hanya dokumen HTML, metadata, dan stylesheet global.
- * Shell visual dashboard tinggal di `(app)/layout.tsx` dan shell autentikasi
- * di `(auth)/layout.tsx`, sehingga `/login` tidak mewarisi header/navigasi.
+ * Shell visual dashboard tinggal di `(dashboard)/layout.tsx` dan shell
+ * autentikasi di `(auth)/layout.tsx`, sehingga `/login` tidak mewarisi
+ * header/navigasi dashboard.
  */
 export default function RootLayout({
   children,

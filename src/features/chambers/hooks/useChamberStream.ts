@@ -32,13 +32,19 @@ export type StreamStatus = "connecting" | "live" | "offline" | "unsupported";
  * alat tetap terpantau walau tidak ada tick baru.
  */
 export function useChamberStream(chamberCode: string | null) {
-  const [tick, setTick] = useState<StreamTick | null>(null);
-  const [status, setStatus] = useState<StreamStatus>(() =>
-    typeof EventSource === "undefined" ? "unsupported" : "connecting",
-  );
+  const [held, setHeld] = useState<{
+    chamberCode: string | null;
+    tick: StreamTick | null;
+    status: StreamStatus;
+  }>(() => ({
+    chamberCode,
+    tick: null,
+    status: typeof EventSource === "undefined" ? "unsupported" : "connecting",
+  }));
   const cursorRef = useRef<string | null>(null);
 
   useEffect(() => {
+    cursorRef.current = null;
     if (!chamberCode || typeof EventSource === "undefined") {
       return;
     }
@@ -55,7 +61,11 @@ export function useChamberStream(chamberCode: string | null) {
       source = new EventSource(
         `/api/v1/chambers/${encodeURIComponent(chamberCode)}/stream${query ? `?${query}` : ""}`,
       );
-      setStatus("connecting");
+      setHeld((prev) => ({
+        chamberCode,
+        tick: prev.chamberCode === chamberCode ? prev.tick : null,
+        status: "connecting",
+      }));
 
       source.addEventListener("ready", (e) => {
         if (stopped) return;
@@ -65,7 +75,11 @@ export function useChamberStream(chamberCode: string | null) {
           };
           if (body.cursor) cursorRef.current = body.cursor;
         } catch {}
-        setStatus("live");
+        setHeld((prev) => ({
+          chamberCode,
+          tick: prev.chamberCode === chamberCode ? prev.tick : null,
+          status: "live",
+        }));
       });
 
       source.addEventListener("tick", (e) => {
@@ -75,14 +89,17 @@ export function useChamberStream(chamberCode: string | null) {
             (e as MessageEvent).data as string,
           ) as StreamTick;
           cursorRef.current = body.historySequence;
-          setTick(body);
-          setStatus("live");
+          setHeld({ chamberCode, tick: body, status: "live" });
         } catch {}
       });
 
       source.onerror = () => {
         if (stopped) return;
-        setStatus("offline");
+        setHeld((prev) => ({
+          chamberCode,
+          tick: prev.chamberCode === chamberCode ? prev.tick : null,
+          status: "offline",
+        }));
         source?.close();
         // Sambung ulang 2 dtk kemudian dengan cursor terakhir (tanpa replay).
         retryTimer = setTimeout(connect, 2000);
@@ -117,5 +134,15 @@ export function useChamberStream(chamberCode: string | null) {
     };
   }, [chamberCode]);
 
-  return { tick, status: chamberCode ? status : ("offline" as StreamStatus) };
+  // Saat berpindah chamber, tick SSE dari chamber sebelumnya tidak pernah bocor.
+  const own = held.chamberCode === chamberCode ? held : null;
+  const fallbackStatus: StreamStatus = !chamberCode
+    ? "offline"
+    : typeof EventSource === "undefined"
+      ? "unsupported"
+      : "connecting";
+  return {
+    tick: own?.tick ?? null,
+    status: chamberCode ? (own?.status ?? fallbackStatus) : ("offline" as StreamStatus),
+  };
 }

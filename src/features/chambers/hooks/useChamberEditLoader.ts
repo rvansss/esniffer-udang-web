@@ -39,6 +39,7 @@ const EMPTY_FORM: EditChamberInput = {
 /** Memuat detail ruang deteksi + daftar perangkat tersedia untuk halaman Edit. */
 export function useChamberEditLoader(chamberParam: string) {
   const { user, apiFetch } = useAuth();
+  const [loadedParam, setLoadedParam] = useState<string | null>(null);
   const [chamber, setChamber] = useState<LoadedChamber | null>(null);
   const [devices, setDevices] = useState<AvailableDeviceItem[]>([]);
   const [initial, setInitial] = useState<EditChamberInitial | null>(null);
@@ -64,6 +65,9 @@ export function useChamberEditLoader(chamberParam: string) {
       .then(async ([chRes, devRes]) => {
         if (!active) return;
         if (!chRes.ok) {
+          setLoadedParam(chamberParam);
+          setChamber(null);
+          setInitial(null);
           setLoadError(
             chRes.status === 404 ? "chambers.notFound" : "chambers.loadError",
           );
@@ -82,6 +86,8 @@ export function useChamberEditLoader(chamberParam: string) {
           (d) => d.id !== currentAssignment?.device.id,
         );
 
+        setLoadedParam(chamberParam);
+        setLoadError(null);
         setChamber(loaded);
         setDevices(otherDevices);
         setInitial({
@@ -105,7 +111,12 @@ export function useChamberEditLoader(chamberParam: string) {
         });
       })
       .catch(() => {
-        if (active) setLoadError("chambers.loadError");
+        if (active) {
+          setLoadedParam(chamberParam);
+          setChamber(null);
+          setInitial(null);
+          setLoadError("chambers.loadError");
+        }
       })
       .finally(() => {
         if (active) setIsLoading(false);
@@ -116,5 +127,15 @@ export function useChamberEditLoader(chamberParam: string) {
     };
   }, [user, chamberParam, apiFetch, reloadTick]);
 
-  return { chamber, devices, initial, form, setForm, isLoading, loadError, reload };
+  const own = loadedParam === chamberParam;
+  return {
+    chamber: own ? chamber : null,
+    devices: own ? devices : [],
+    initial: own ? initial : null,
+    form: own ? form : EMPTY_FORM,
+    setForm,
+    isLoading: !own || isLoading,
+    loadError: own ? loadError : null,
+    reload,
+  };
 }

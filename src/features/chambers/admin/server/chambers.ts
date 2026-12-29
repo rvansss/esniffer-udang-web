@@ -342,3 +342,16 @@ export async function deleteChamber({ context }: ServiceEnv<{ chamberId: string 
     message: `Chamber "${chamber.name}" dinonaktifkan karena memiliki riwayat data telemetri.`,
   });
 }
+
+/**
+ * Mengambil kode ruang deteksi aktif pertama (urut `code ASC`, lalu `id ASC`)
+ * untuk redirect sisi server di halaman root `/` tanpa kilatan halaman lama.
+ */
+export async function findFirstActiveChamberCode(): Promise<string | null> {
+  const first = await prisma.chamber.findFirst({
+    where: { isActive: true },
+    orderBy: [{ code: "asc" }, { id: "asc" }],
+    select: { code: true },
+  });
+  return first?.code ?? null;
+}

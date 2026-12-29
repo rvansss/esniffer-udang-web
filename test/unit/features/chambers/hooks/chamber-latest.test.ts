@@ -39,11 +39,16 @@ function setup() {
     },
     globals,
   );
+  let chamberId = "CH-02";
   let paused = false;
-  const ui = harness.mount(() => useChamberLatest("CH-02", { paused }));
+  const ui = harness.mount(() => useChamberLatest(chamberId, { paused }));
   return {
     ui,
     requests,
+    setChamber(next: string) {
+      chamberId = next;
+      ui.render();
+    },
     setPaused(next: boolean) {
       paused = next;
       ui.render();
@@ -77,4 +82,18 @@ test("SSE mati lagi: polling cepat langsung dilanjutkan tanpa mengosongkan data"
   await s.ui.flush();
   assert.equal(s.requests.length, 2, "Satu permintaan segera setelah SSE mati");
   assert.equal(s.ui.current.data?.devices[0].connection.state, "OFFLINE");
+});
+
+test("pindah chamber langsung mengosongkan data chamber lama pada render pertama", async () => {
+  const s = setup();
+  await s.ui.flush();
+  assert.equal(s.ui.current.data?.devices[0].connection.state, "OFFLINE");
+
+  s.setChamber("CH-03");
+  // Sebelum respons CH-03 tiba, data CH-02 tidak boleh tampil sesaat pun.
+  assert.equal(s.ui.current.data, null);
+  assert.equal(s.ui.current.requestState, "loading");
+  await s.ui.flush();
+  assert.equal(s.requests.at(-1), "/api/v1/chambers/CH-03/latest");
+  assert.equal(s.ui.current.requestState, "success");
 });

@@ -23,10 +23,10 @@ const MESSAGE_BOX =
   "flex min-h-40 flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-[var(--bd)] p-4 text-center text-sm leading-5 text-[var(--mu)]";
 
 type State =
-  | { status: "loading" }
-  | { status: "missing" }
-  | { status: "error"; error: string }
-  | { status: "ready"; result: SessionResult; group: GroupItem; session: SessionItem; stage: number };
+  | { key: string; status: "loading" }
+  | { key: string; status: "missing" }
+  | { key: string; status: "error"; error: string }
+  | { key: string; status: "ready"; result: SessionResult; group: GroupItem; session: SessionItem; stage: number };
 
 /** Hasil pengujian satu tahap. */
 export default function SessionResultPage({ chart }: { chart: ResultChart }) {
@@ -35,8 +35,10 @@ export default function SessionResultPage({ chart }: { chart: ResultChart }) {
   const params = useParams();
   const batchId = decodeURIComponent(params.batchId as string);
   const sessionId = decodeURIComponent(params.sessionId as string);
+  const routeKey = `${batchId}:${sessionId}`;
   const { user, isLoading, apiFetch } = useAuth();
-  const [state, setState] = useState<State>({ status: "loading" });
+  const [rawState, setState] = useState<State>({ key: routeKey, status: "loading" });
+  const state: State = rawState.key === routeKey ? rawState : { key: routeKey, status: "loading" };
   const [attempt, setAttempt] = useState(0);
   const [downloading, setDownloading] = useState(false);
   const [downloadError, setDownloadError] = useState<string | null>(null);
@@ -65,23 +67,23 @@ export default function SessionResultPage({ chart }: { chart: ResultChart }) {
     ])
       .then(([result, batch]: [SessionResult | null, BatchDetail | null]) => {
         if (cancelled) return;
-        if (!result || !batch || result.session.batchId !== batchId) return setState({ status: "missing" });
+        if (!result || !batch || result.session.batchId !== batchId) return setState({ key: routeKey, status: "missing" });
         const group = batch.sampleGroups.find((g) => g.groupId === result.session.groupId);
         const index = group?.sessions.findIndex((s) => s.sessionId === result.session.sessionId) ?? -1;
-        if (!group || index < 0) return setState({ status: "missing" });
-        setState({ status: "ready", result, group, session: group.sessions[index], stage: index + 1 });
+        if (!group || index < 0) return setState({ key: routeKey, status: "missing" });
+        setState({ key: routeKey, status: "ready", result, group, session: group.sessions[index], stage: index + 1 });
       })
       .catch((err: unknown) => {
         if (!cancelled)
-          setState({ status: "error", error: err instanceof Error ? err.message : "Terjadi kesalahan saat memuat data" });
+          setState({ key: routeKey, status: "error", error: err instanceof Error ? err.message : "Terjadi kesalahan saat memuat data" });
       });
     return () => {
       cancelled = true;
     };
-  }, [user, apiFetch, batchId, sessionId, attempt]);
+  }, [user, apiFetch, batchId, sessionId, routeKey, attempt]);
 
   const retry = () => {
-    setState({ status: "loading" });
+    setState({ key: routeKey, status: "loading" });
     setAttempt((n) => n + 1);
   };
 

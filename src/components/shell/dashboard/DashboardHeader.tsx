@@ -72,11 +72,16 @@ export default function DashboardHeader() {
     setRefreshKey((k) => k + 1);
   };
 
+  const homeHref =
+    rooms.status === "ready" && rooms.rooms[0]
+      ? `/chamber/${encodeURIComponent(rooms.rooms[0].code)}`
+      : "/";
+
   return (
     <>
       <header className="box-border grid h-16 grid-cols-[1fr_auto] items-center gap-x-4 rounded-2xl border border-[var(--bd)] bg-[var(--nav)] pl-4 pr-3 md:grid-cols-[auto_1fr_auto] md:px-6 lg:grid-cols-[1fr_auto_1fr]">
         <Link
-          href="/"
+          href={homeHref}
           aria-label={t("nav.home")}
           className="inline-flex items-center justify-self-start"
         >

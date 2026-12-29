@@ -22,9 +22,8 @@ import { spanOf, useDashboardState } from "../hooks/useDashboardState";
 import { useSensorCards } from "../hooks/useSensorCards";
 
 export default function Dashboard() {
-  const { t } = useI18n();
   const params = useParams();
-  const rawChamberId = params?.chamberId as string;
+  const rawChamberId = (params?.chamberId as string) ?? "";
 
   const mappedChamberId =
     rawChamberId === "1"
@@ -32,6 +31,26 @@ export default function Dashboard() {
       : rawChamberId === "2"
         ? "CH-02"
         : rawChamberId;
+
+  // `key` memastikan seluruh state lokal (grafik, zoom, tabel) langsung bersih
+  // saat berpindah antar ruang deteksi tanpa kilatan tampilan ruang sebelumnya.
+  return (
+    <ChamberDashboardContent
+      key={mappedChamberId || "empty"}
+      rawChamberId={rawChamberId}
+      mappedChamberId={mappedChamberId}
+    />
+  );
+}
+
+function ChamberDashboardContent({
+  rawChamberId,
+  mappedChamberId,
+}: {
+  rawChamberId: string;
+  mappedChamberId: string;
+}) {
+  const { t } = useI18n();
 
   // Dorongan SSE 0,5 dtk (primer): tick yang lebih baru
   // dari hasil polling langsung dipakai kartu + grafik.

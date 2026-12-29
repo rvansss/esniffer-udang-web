@@ -140,3 +140,29 @@ for (const hook of hooks) {
     assert.equal(env.sources.length, 1);
   });
 }
+
+test("useChamberStream: pindah chamber langsung mengosongkan tick lama dan mereset cursor", () => {
+  const env = fakeEnvironment();
+  const harness = createReactHarness();
+  const { useChamberStream } = harness.load<{
+    useChamberStream: (code: string) => { tick: { historySequence: string } | null; status: string };
+  }>("src/features/chambers/hooks/useChamberStream.ts", {}, env.globals);
+
+  let code = "CH-01";
+  const ui = harness.mount(() => useChamberStream(code));
+  env.sources[0].listeners.tick?.({
+    data: JSON.stringify({ historySequence: "seq-ch1-99" }),
+  });
+  assert.equal(ui.render().tick?.historySequence, "seq-ch1-99");
+  assert.equal(ui.current.status, "live");
+
+  // Pindah ke CH-02: render pertama langsung mengosongkan tick CH-01 dan membuka
+  // koneksi CH-02 tanpa membawa cursor milik CH-01.
+  code = "CH-02";
+  const switched = ui.render();
+  assert.equal(switched.tick, null);
+  assert.equal(switched.status, "connecting");
+  assert.equal(env.sources[0].closed, true);
+  assert.equal(env.sources.length, 2);
+  assert.equal(env.sources[1].url, "/api/v1/chambers/CH-02/stream");
+});
