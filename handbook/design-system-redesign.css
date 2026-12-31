@@ -1,0 +1,383 @@
+/*
+ * E-Sniffer Design System — Redesain (v2.0)
+ * Token CSS acuan untuk handbook/design-system-redesign.md.
+ *
+ * Sumber nilai: artboard "Design System" pada kanvas desain
+ * "E-Sniffer Dashboard — Redesain" (berkas ekspor: E-Sniffer — Redesain.html).
+ * Nilai di sini SAMA dengan kanvas; bila kanvas berubah, perbarui berkas ini dan
+ * tabel di dokumen pada perubahan yang sama.
+ *
+ * Tiga lapisan:
+ *   1. Primitive  (--teal-700, --slate-600, --mustard-500, ...)  → bahan; jangan dipakai langsung di komponen.
+ *   2. Semantic   (--color-bg-surface, --color-primary, ...)     → dipakai komponen; nilainya berganti per tema.
+ *   3. Component  (--button-h-md, --card-radius, ...)            → ukuran dan resep komponen.
+ *
+ * Tema: terang adalah default. Gelap aktif lewat [data-theme="dark"] pada <html>.
+ * Kolom "kanvas" di komentar menyebut nama variabel pendek yang dipakai artboard
+ * (--bg, --nav, --st, ...) agar penelusuran mudah.
+ */
+
+/* ───────────────────────── 1. PRIMITIVE ───────────────────────── */
+:root {
+  /* Primary · Teal — dasar 700 */
+  --teal-50: #f0fdfa;
+  --teal-100: #ccfbf1;
+  --teal-200: #99f6e4;
+  --teal-300: #5eead4;
+  --teal-400: #2dd4bf;
+  --teal-500: #14b8a6;
+  --teal-600: #0d9488;
+  --teal-700: #0f766e;
+  --teal-750: #0b5f58; /* hover tombol primary */
+  --teal-800: #115e59;
+  --teal-900: #134e4a;
+
+  /* Secondary · Slate — dasar 600 (teks sekunder) */
+  --slate-50: #f8fafc;
+  --slate-100: #f1f5f9;
+  --slate-200: #e2e8f0;
+  --slate-300: #cbd5e1;
+  --slate-400: #94a3b8;
+  --slate-500: #64748b;
+  --slate-600: #475569;
+  --slate-700: #334155;
+  --slate-800: #1e293b;
+  --slate-900: #0f172a;
+
+  /* Accent · Mustard — dasar 500, teks 700. Dipakai untuk peringatan. */
+  --mustard-50: #fbf6e6;
+  --mustard-100: #f3ead0;
+  --mustard-200: #e7d3a0;
+  --mustard-300: #dabb6b;
+  --mustard-400: #d1a93e;
+  --mustard-500: #ca9a17;
+  --mustard-600: #a87d10;
+  --mustard-700: #7a5c07;
+  --mustard-800: #5a4305;
+  --mustard-900: #3b2c03;
+
+  /* Pendukung status */
+  --green-300: #86efac;
+  --green-500: #22c55e;
+  --green-600: #16a34a;
+  --green-700: #15803d;
+  --green-900: #14532d;
+  --red-300: #fca5a5;
+  --red-400: #f87171;
+  --red-600: #dc2626;
+  --red-700: #b91c1c;
+  --red-800: #991b1b;
+  --red-900: #7f1d1d;
+}
+
+/* ───────────────────────── 2. SEMANTIC · TERANG (default) ───────────────────────── */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Latar & permukaan                                   kanvas */
+  --color-bg-page: #d5dee8; /* --bg     kanvas halaman */
+  --color-bg-surface: #eaf0f6; /* --nav    navbar, kartu, panel */
+  --color-bg-surface-2: #dde5ee; /* --st     tile statistik, chip, disabled */
+  --color-bg-hover: #d9e2ec; /* --hov    hover baris, item, tombol netral */
+  --color-bg-menu: #eef2f7; /* --menu   menu, dropdown, popover */
+  --color-bg-input: #f4f7fb; /* --inp    isi input */
+  --color-bg-inverse: #0f172a; /* --tipbg  tooltip grafik, chip sumbu */
+  --color-bg-unread: #dceeed; /* --unr    notifikasi belum dibaca */
+
+  /* Garis */
+  --color-border: #b9c6d6; /* --bd     batas kartu/panel, pemisah */
+  --color-border-menu: #94a3b8; /* --menubd batas lapisan melayang */
+  --color-border-control: #475569; /* --mu     batas input & tombol secondary (≥ 3:1) */
+
+  /* Teks */
+  --color-text: #0f172a; /* --tx     15,6:1 di surface */
+  --color-text-muted: #475569; /* --mu     6,6:1 di surface */
+  --color-text-label: #334155; /* --lab    label navbar, judul sumbu */
+  --color-text-axis: #64748b; /* --axis   garis dasar sumbu grafik (grafis) */
+  --color-text-inverse: #ffffff; /* --tiptx  teks di tooltip */
+  --color-text-inverse-muted: #cbd5e1; /* --tipmu  keterangan di tooltip */
+
+  /* Aksi utama */
+  --color-primary: var(--teal-700); /* latar tombol primary; putih 5,5:1 */
+  --color-primary-hover: var(--teal-750);
+  --color-primary-pressed: var(--teal-900);
+  --color-on-primary: #ffffff;
+  --color-primary-tint: var(
+    --teal-100
+  ); /* --navon    navbar aktif, chip info, peran */
+  --color-primary-text: var(
+    --teal-700
+  ); /* --navontx  tautan, ghost, fokus; 4,9:1 di tint */
+  --color-focus: var(--color-primary-text); /* outline 2 px, offset 2 px */
+
+  /* Destruktif */
+  --color-danger: var(
+    --red-700
+  ); /* --danger   teks/garis danger; 5,6:1 di surface */
+  --color-danger-tint: #fbe4e4; /* --dangerbg hover item destruktif */
+  --color-danger-solid: var(--red-700); /* tombol "Danger solid" */
+  --color-danger-solid-hover: var(--red-800);
+  --color-danger-solid-pressed: var(--red-900);
+  --color-on-danger: #ffffff;
+  --color-badge-count: var(--red-600); /* badge jumlah notifikasi */
+
+  /* Status — border · latar · teks (selalu disertai ikon/titik + teks) */
+  --color-success-border: var(--green-700); /* --onbd */
+  --color-success-bg: #d5ecdd; /* --onbg */
+  --color-success-text: var(--green-900); /* --ontx */
+  --color-success-dot: var(--green-600);
+
+  --color-warning-border: var(--mustard-500);
+  --color-warning-bg: #f5e7c3; /* --wbg */
+  --color-warning-text: var(--mustard-700); /* --wtx  5,1:1 */
+
+  --color-danger-border: var(--red-700); /* --offbd */
+  --color-danger-bg: #f4dada; /* --offbg */
+  --color-danger-text: var(--red-900); /* --offtx */
+  --color-danger-dot: var(--red-600);
+
+  --color-info-border: var(--teal-700);
+  --color-info-bg: var(--teal-100);
+  --color-info-text: var(--teal-700);
+
+  /* Identitas sensor (Okabe-Ito) — line/ikon · tint kartu · teks unit · ikon di atas line */
+  --sensor-mq136: #b87500;
+  --sensor-mq136-tint: #f8eacb;
+  --sensor-mq136-ink: #7a4b00;
+  --sensor-mq4: #00996f;
+  --sensor-mq4-tint: #d9f0e8;
+  --sensor-mq4-ink: #00644a;
+  --sensor-mq137: #d4579a;
+  --sensor-mq137-tint: #fbe3ef;
+  --sensor-mq137-ink: #8f1f5c;
+  --sensor-hum: #0072b2;
+  --sensor-hum-tint: #dcebf5;
+  --sensor-hum-ink: #00548a;
+  --sensor-temp: #9a4300;
+  --sensor-temp-tint: #f8e3d3;
+  --sensor-temp-ink: #7a3500;
+  --sensor-icon-fg: #ffffff;
+
+  /* Grafik */
+  --chart-area-opacity: 0.14; /* --aro */
+  --chart-grid: var(--color-border);
+  --chart-baseline: var(--color-text-axis);
+  --chart-average: var(--color-text-label);
+
+  /* Elevasi */
+  --shadow-color: rgb(15 23 42 / 0.22);
+  --shadow-popup: 0 12px 28px var(--shadow-color);
+}
+
+/* ───────────────────────── 2b. SEMANTIC · GELAP ───────────────────────── */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-bg-page: #0b1220;
+  --color-bg-surface: #111b2e;
+  --color-bg-surface-2: #16233a;
+  --color-bg-hover: #1b2b46;
+  --color-bg-menu: #16233a;
+  --color-bg-input: #0b1424;
+  --color-bg-inverse: #e8eef6;
+  --color-bg-unread: #14283a;
+
+  --color-border: #2a3a55;
+  --color-border-menu: #3b4f70;
+  --color-border-control: #a9b8cc;
+
+  --color-text: #e8eef6; /* 14,7:1 */
+  --color-text-muted: #a9b8cc; /* 8,5:1 */
+  --color-text-label: #cbd5e1;
+  --color-text-axis: #7c8da6;
+  --color-text-inverse: #0f172a;
+  --color-text-inverse-muted: #475569;
+
+  /* Tombol primary tetap teal 700 + teks putih di kedua tema (kanvas) */
+  --color-primary: var(--teal-700);
+  --color-primary-hover: var(--teal-750);
+  --color-primary-pressed: var(--teal-900);
+  --color-on-primary: #ffffff;
+  --color-primary-tint: #0f3a38;
+  --color-primary-text: #5eead4; /* 8,4:1 di tint */
+  --color-focus: var(--color-primary-text);
+
+  --color-danger: var(--red-300); /* 9,1:1 */
+  --color-danger-tint: #3b1618;
+  --color-danger-solid: var(--red-700);
+  --color-danger-solid-hover: var(--red-800);
+  --color-danger-solid-pressed: var(--red-900);
+  --color-on-danger: #ffffff;
+  --color-badge-count: var(--red-600);
+
+  --color-success-border: var(--green-500);
+  --color-success-bg: #12301f;
+  --color-success-text: var(--green-300);
+  --color-success-dot: var(--green-600);
+
+  --color-warning-border: var(--mustard-500);
+  --color-warning-bg: #2a2412;
+  --color-warning-text: #e5b93c;
+
+  --color-danger-border: var(--red-400);
+  --color-danger-bg: #3b1618;
+  --color-danger-text: var(--red-300);
+  --color-danger-dot: var(--red-600);
+
+  --color-info-border: #5eead4;
+  --color-info-bg: #0f3a38;
+  --color-info-text: #5eead4;
+
+  --sensor-mq136: #e69f00;
+  --sensor-mq136-tint: #2e2208;
+  --sensor-mq136-ink: #ffc24d;
+  --sensor-mq4: #009e73;
+  --sensor-mq4-tint: #0f2a24;
+  --sensor-mq4-ink: #4fd1a8;
+  --sensor-mq137: #d985b3;
+  --sensor-mq137-tint: #2d1a25;
+  --sensor-mq137-ink: #f0b0ce;
+  --sensor-hum: #1f86c7;
+  --sensor-hum-tint: #10243a;
+  --sensor-hum-ink: #7cc0ee;
+  --sensor-temp: #d55e00;
+  --sensor-temp-tint: #2e1b10;
+  --sensor-temp-ink: #ff9a5c;
+  --sensor-icon-fg: #0f172a;
+
+  --chart-area-opacity: 0.22;
+
+  --shadow-color: rgb(0 0 0 / 0.55);
+  --shadow-popup: 0 12px 28px var(--shadow-color);
+}
+
+/* ───────────────────────── 3. NON-WARNA (kedua tema) ───────────────────────── */
+:root {
+  /* Font — dua keluarga saja */
+  --font-sans:
+    "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif; /* 400 500 600 700 */
+  --font-mono:
+    "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace; /* 500 600 700 */
+
+  /* Skala tipografi (rasio ±1,2)             ukuran / line-height · bobot */
+  --text-hero: 700 2.75rem/3.25rem var(--font-sans); /* 44/52 · 700, tracking -0.02em — judul halaman DS saja */
+  --text-display: 700 2.25rem/2.75rem var(--font-sans); /* 36/44 · 700 */
+  --text-h1: 700 1.75rem/2.25rem var(--font-sans); /* 28/36 · 700 */
+  --text-h2: 700 1.375rem/1.875rem var(--font-sans); /* 22/30 · 700 */
+  --text-h3: 700 1.125rem/1.625rem var(--font-sans); /* 18/26 · 700 */
+  --text-h4: 700 1rem/1.5rem var(--font-sans); /* 16/24 · 700 */
+  --text-body: 500 0.9375rem/1.5rem var(--font-sans); /* 15/24 · 500 */
+  --text-body-sm: 400 0.875rem/1.375rem var(--font-sans); /* 14/22 · 400 */
+  --text-caption: 400 0.8125rem/1.25rem var(--font-sans); /* 13/20 · 400 — batas bawah teks */
+  --text-overline: 600 0.75rem/1rem var(--font-sans); /* 12/16 · 600, UPPERCASE, tracking 0.06em */
+  --text-metric: 700 2.25rem/1.1 var(--font-sans); /* 36 · 700, tracking -0.02em — nilai kartu sensor */
+  --text-stat: 700 1.375rem/1.875rem var(--font-sans); /* 22 · 700 — nilai tile statistik */
+  --text-code: 500 0.75rem/1rem var(--font-mono); /* jam, ID batch, endpoint, kode */
+  --tracking-tight: -0.02em;
+  --tracking-overline: 0.06em;
+
+  /* Spasi — kelipatan 4 px */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* Radius */
+  --radius-xs: 6px; /* chip kecil, penanda */
+  --radius-sm: 10px; /* tombol, input, item menu */
+  --radius-md: 12px; /* chip, tile statistik, tombol ikon */
+  --radius-lg: 14px; /* menu, popup */
+  --radius-xl: 16px; /* kartu, panel, navbar */
+  --radius-full: 999px; /* pill, badge, avatar, switch */
+
+  /* Fokus & target */
+  --focus-width: 2px;
+  --focus-offset: 2px; /* input memakai offset 1px */
+  --target-min: 44px;
+  --target-gap: 8px;
+
+  /* Motion */
+  --duration: 150ms;
+  --easing: ease;
+
+  /* Lapisan */
+  --z-dropdown-scrim: 20;
+  --z-dropdown: 30;
+  --z-menu-scrim: 35;
+  --z-menu: 40;
+
+  /* Layout */
+  --container-ds: 1440px;
+  --container-form: 1280px;
+  --page-padding: 16px 32px 40px;
+  --page-gap: 16px;
+
+  /* ── Component tokens ── */
+  --navbar-h: 72px;
+  --navbar-logo-h: 44px;
+  --nav-indicator: 3px; /* garis bawah tautan/tab aktif */
+
+  --button-h-sm: 36px;
+  --button-px-sm: 14px;
+  --button-fs-sm: 13px;
+  --button-h-md: 44px;
+  --button-px-md: 18px;
+  --button-fs-md: 14px;
+  --button-h-lg: 52px;
+  --button-px-lg: 24px;
+  --button-fs-lg: 16px;
+  --button-radius: var(--radius-sm);
+  --button-icon-size: 18px;
+
+  --input-h: 44px;
+  --input-px: 14px;
+  --input-radius: var(--radius-sm);
+  --input-fs: 15px;
+
+  --switch-w: 44px;
+  --switch-h: 26px;
+  --switch-thumb: 20px;
+  --checkbox-size: 20px;
+
+  --menu-w-account: 288px;
+  --menu-w-language: 320px;
+  --menu-w-notification: 400px;
+  --dropdown-w: 240px;
+  --dropdown-max-h: 440px;
+  --menu-item-h: 44px;
+
+  --avatar-sm: 30px;
+  --avatar-md: 44px;
+  --avatar-lg: 56px;
+  --avatar-xl: 96px;
+
+  --card-radius: var(--radius-xl);
+  --card-padding: 20px 24px 24px;
+  --sensor-card-padding: 16px;
+  --sensor-card-min-h: 168px;
+  --sensor-card-accent: 4px; /* border atas warna identitas */
+  --sensor-card-ring: 2px; /* kartu terpilih */
+  --sensor-icon-box: 40px;
+
+  --stat-radius: var(--radius-md);
+  --stat-padding: 12px 16px;
+
+  --chart-line: 2.5px;
+  --chart-aspect: 4 / 1;
+  --chart-tooltip-w: 212px;
+
+  --stepper-marker: 34px;
+  --stepper-item-min-h: 68px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration: 0ms;
+  }
+}
