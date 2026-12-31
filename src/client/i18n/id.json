@@ -660,6 +660,7 @@
   "detail.end.bothDone": "Kedua pengujian diakhiri.",
   "detail.end.keep": "Data yang sudah terekam tetap tersimpan dan bisa diunduh.",
   "detail.end.pickFirst": "Pilih salah satu pengujian terlebih dahulu.",
+  "detail.end.disabledDone": "Pengujian suhu ruang dan suhu dingin sudah selesai.",
   "detail.back": "Semua kelompok",
   "detail.created": "Dibuat {date}",
   "detail.loading": "Memuat kelompok…",

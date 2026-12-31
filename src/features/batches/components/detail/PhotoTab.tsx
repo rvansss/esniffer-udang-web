@@ -29,8 +29,10 @@ import {
   DEFAULT_PHOTO_PAGE_SIZE,
   PHOTO_PAGE_SIZES,
   photoCategory,
+  photoGridConfig,
   photoGroup,
   type PhotoCategory,
+  type PhotoGridDensity,
 } from "../../model/detail-view.ts";
 import type { BatchDetail } from "../../model/view-types.ts";
 import BatchPhotoPicker from "../BatchPhotoPicker";
@@ -45,6 +47,13 @@ const CATEGORY_KEY = {
 const FORMAT = "kegiatan-udang<no>-tahap<no>-sr/sd";
 const EXAMPLE = "suhu-udang1-tahap1-sr";
 const JOURNEY_EXAMPLE = "foto-keberangkatan";
+
+const GRID_STYLE: Record<PhotoGridDensity, { list: string; thumb: string }> = {
+  comfortable: { list: "grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4", thumb: "h-40 w-full" },
+  balanced: { list: "grid-cols-1 gap-4 md:grid-cols-3 xl:grid-cols-6", thumb: "h-32 w-full" },
+  compact: { list: "grid-cols-2 gap-2 md:grid-cols-4 xl:grid-cols-8", thumb: "h-24 w-full" },
+  dense: { list: "grid-cols-2 gap-2 md:grid-cols-4 xl:grid-cols-8", thumb: "h-20 w-full" },
+};
 
 interface Props {
   batch: BatchDetail;
@@ -109,6 +118,7 @@ export default function PhotoTab({ batch, isAdmin, busy, photos }: Props) {
   // Menghapus foto terakhir di satu halaman tidak boleh meninggalkan halaman kosong.
   const current = Math.min(page, Math.max(1, Math.ceil(matched.length / pageSize)));
   const shown = matched.slice((current - 1) * pageSize, current * pageSize);
+  const grid = GRID_STYLE[photoGridConfig(pageSize).density];
   const choose = (next: PhotoCategory | null) => {
     setFilter(next);
     setPage(1);
@@ -289,7 +299,7 @@ export default function PhotoTab({ batch, isAdmin, busy, photos }: Props) {
         </div>
       ) : (
         <>
-          <ul className="m-0 grid list-none grid-cols-1 gap-4 p-0 md:grid-cols-2 xl:grid-cols-4">
+          <ul className={`m-0 grid list-none p-0 ${grid.list}`}>
             {shown.map(({ photo, n, category }) => {
               const group = photoGroup(photo, batch.sampleGroups);
               const draft = captionEdits[photo.url];
@@ -307,7 +317,7 @@ export default function PhotoTab({ batch, isAdmin, busy, photos }: Props) {
                     <PhotoThumb
                       src={`/${photo.url}`}
                       alt={photo.caption || t("detail.photos.alt", { n })}
-                      className="h-40 w-full"
+                      className={grid.thumb}
                     />
                     {category !== "journey" && (
                       <span
