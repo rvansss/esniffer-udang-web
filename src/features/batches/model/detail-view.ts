@@ -87,6 +87,14 @@ export function batchStatus(batch: BatchDetail): "active" | "done" {
   return done ? "done" : "active";
 }
 
+/**
+ * Tombol "Akhiri pengujian" hanya aktif selama kelompok belum selesai
+ * (SR dan SD belum sama-sama 100%) dan masih ada grup yang belum diakhiri.
+ */
+export function canEndTesting(batch: BatchDetail): boolean {
+  return batchStatus(batch) === "active" && batch.sampleGroups.some((g) => !g.endedAtUtc);
+}
+
 /** Jumlah desimal tampilan: minimal `min`, maksimal 2 (presisi kolom database). */
 export function decimalsFor(value: number, min: number): number {
   let decimals = min;
@@ -94,8 +102,28 @@ export function decimalsFor(value: number, min: number): number {
   return decimals;
 }
 
-export const PHOTO_PAGE_SIZES = [8, 12, 24, 48] as const;
-export const DEFAULT_PHOTO_PAGE_SIZE = 12;
+export const PHOTO_PAGE_SIZES = [12, 24, 48, 96] as const;
+export type PhotoPageSize = (typeof PHOTO_PAGE_SIZES)[number];
+export const DEFAULT_PHOTO_PAGE_SIZE: PhotoPageSize = 12;
+
+export type PhotoGridDensity = "comfortable" | "balanced" | "compact" | "dense";
+
+export interface PhotoGridConfig {
+  cols: { base: number; md: number; xl: number };
+  density: PhotoGridDensity;
+}
+
+/**
+ * Jumlah kolom grid foto mengikuti pilihan per halaman agar setiap baris penuh
+ * tanpa memeras kolom keterangan dan tombol hapus:
+ * 12 -> 4 kolom (xl), 24 -> 6 kolom, 48 & 96 -> 8 kolom.
+ */
+export function photoGridConfig(pageSize: number): PhotoGridConfig {
+  if (pageSize >= 96) return { cols: { base: 2, md: 4, xl: 8 }, density: "dense" };
+  if (pageSize >= 48) return { cols: { base: 2, md: 4, xl: 8 }, density: "compact" };
+  if (pageSize >= 24) return { cols: { base: 1, md: 3, xl: 6 }, density: "balanced" };
+  return { cols: { base: 1, md: 2, xl: 4 }, density: "comfortable" };
+}
 
 /** Grup pemilik foto: dari `groupId`, atau dari tahapnya bila `groupId` kosong. */
 export function photoGroup(photo: PhotoItem, groups: GroupItem[]): GroupItem | null {

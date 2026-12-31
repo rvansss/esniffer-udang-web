@@ -6,7 +6,7 @@ import { useI18n } from "../../../../client/i18n/I18nProvider";
 import { Icon } from "../../../../components/shell/dashboard/icons";
 import PageHeader from "../../../../components/shell/dashboard/PageHeader";
 import { BUTTON_ACTION, CONTROL_ICON, LINK_BACK } from "../../../../components/ui/controls";
-import { batchStatus } from "../../model/detail-view.ts";
+import { batchStatus, canEndTesting } from "../../model/detail-view.ts";
 import type { BatchDetail } from "../../model/view-types.ts";
 
 export default function DetailHeader({
@@ -22,6 +22,7 @@ export default function DetailHeader({
 }) {
   const { t, locale } = useI18n();
   const active = batchStatus(batch) === "active";
+  const endable = canEndTesting(batch);
   return (
     <PageHeader
       title={batch.batchId}
@@ -46,8 +47,14 @@ export default function DetailHeader({
       }
       action={
         isAdmin &&
-        batch.sampleGroups.some((g) => !g.endedAtUtc) && (
-          <button type="button" onClick={onEndTesting} disabled={busy} className={BUTTON_ACTION}>
+        batch.sampleGroups.length > 0 && (
+          <button
+            type="button"
+            onClick={onEndTesting}
+            disabled={busy || !endable}
+            title={!endable ? t("detail.end.disabledDone") : undefined}
+            className={BUTTON_ACTION}
+          >
             <Icon name="stopCircle" size={CONTROL_ICON} />
             {t("detail.end.title")}
           </button>

@@ -790,7 +790,7 @@ Pengganti kontrol bawaan browser. Semuanya di `src/components/ui/`.
 | `/batches/[batchId]/sessions/[sessionId]` | Hasil pengujian |
 | `/batches/[batchId]/sessions/[sessionId]/edit` | Edit tahap (§11.10) |
 
-- Kepala: `PageHeader` dengan `back`, `badge` status Aktif/Selesai (titik + teks), dan aksi "Akhiri pengujian" (ADMIN, selama ada grup yang belum diakhiri).
+- Kepala: `PageHeader` dengan `back`, `badge` status Aktif/Selesai (titik + teks), dan aksi "Akhiri pengujian" (ADMIN; nonaktif bila pengujian suhu ruang dan suhu dingin sudah 100% atau seluruh grup sudah diakhiri).
 - Tab (`DetailTabs`): tombol `aria-pressed` bergaris bawah dengan lencana (jumlah foto, SR, SD), bergulir di wadahnya sendiri.
 - Tab Ringkasan: judul tanpa subjudul; empat kartu `PANEL` (grid 2×2 di bawah 768 px, empat sebaris mulai `md`) berisi label 14 px `--mu` dan satu baris nilai 24 px tebal, lokasi ditulis jenis + nama lewat `placeKey` ("Pasar Baru"); kartu perjalanan (`JourneyCards`: tiap tahap berpita judul `--av`/`--avtx` dengan nama dan waktu sebaris, bulan disingkat bila kartu di bawah 24rem; isi di `--inp`; barisnya tabel bergaya "Data semua sensor"), tabel udang (`ShrimpTable`, bingkai dan ukuran sel yang sama: judul kolom 14 px tebal, baris 40 px); aksi "Edit", unduh metadata dan data sensor, serta "Hapus" (`SummaryActions`; di bawah 768 px keempatnya berada dalam menu "Aksi" memakai `useMenu`, "Hapus" dipisah garis).
 - Hapus kelompok (`DeleteBatchDialog`): selalu meminta kode kelompok diketik, menyebut jumlah tahap dan foto yang ikut hilang, lalu centang berhasil di dialog yang sama (§11.6).

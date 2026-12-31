@@ -1,6 +1,19 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { batchStatus, groupDone, nextTimepoint, parseTab, photoCategory, photoGroup, stageMinutes, stageRemainingMs } from "../../../../../src/features/batches/model/detail-view.ts";
+import {
+  DEFAULT_PHOTO_PAGE_SIZE,
+  PHOTO_PAGE_SIZES,
+  batchStatus,
+  canEndTesting,
+  groupDone,
+  nextTimepoint,
+  parseTab,
+  photoCategory,
+  photoGridConfig,
+  photoGroup,
+  stageMinutes,
+  stageRemainingMs,
+} from "../../../../../src/features/batches/model/detail-view.ts";
 import type { BatchDetail, GroupItem } from "../../../../../src/features/batches/model/view-types.ts";
 
 const group = (storageCondition: string, statuses: string[], endedAtUtc: string | null = null) =>
@@ -36,6 +49,37 @@ test("tahap tambahan yang berjalan membuat grup aktif lagi", () => {
 
 test("grup yang tidak ada dianggap belum selesai", () => {
   assert.equal(batchStatus(batch(endedCold)), "active");
+});
+
+test("tombol akhiri pengujian nonaktif bila SR dan SD sudah 100% atau semua grup diakhiri", () => {
+  const roomDone = group("room_temp", times(9, "complete"));
+  const coldDone = group("cold", times(7, "complete"));
+  const roomPartial = group("room_temp", times(4, "complete"));
+  const coldPartial = group("cold", times(3, "complete"));
+
+  assert.equal(canEndTesting(batch(roomDone, coldDone)), false);
+  assert.equal(canEndTesting(batch(roomDone, endedCold)), false);
+  assert.equal(canEndTesting(batch(group("room_temp", [], "2026-12-01T00:00:00.000Z"), endedCold)), false);
+  assert.equal(canEndTesting(batch(roomDone, coldPartial)), true);
+  assert.equal(canEndTesting(batch(roomPartial, coldDone)), true);
+  assert.equal(canEndTesting(batch(group("room_temp", [...times(9, "complete"), "open"]), coldDone)), true);
+});
+
+test("pilihan foto per halaman berkelipatan mulai 12 tanpa 8 dan grid otomatis", () => {
+  assert.deepEqual([...PHOTO_PAGE_SIZES], [12, 24, 48, 96]);
+  assert.equal(DEFAULT_PHOTO_PAGE_SIZE, 12);
+
+  for (const size of PHOTO_PAGE_SIZES) {
+    const cfg = photoGridConfig(size);
+    assert.equal(size % cfg.cols.base, 0);
+    assert.equal(size % cfg.cols.md, 0);
+    assert.equal(size % cfg.cols.xl, 0);
+  }
+
+  assert.deepEqual(photoGridConfig(12), { cols: { base: 1, md: 2, xl: 4 }, density: "comfortable" });
+  assert.deepEqual(photoGridConfig(24), { cols: { base: 1, md: 3, xl: 6 }, density: "balanced" });
+  assert.deepEqual(photoGridConfig(48), { cols: { base: 2, md: 4, xl: 8 }, density: "compact" });
+  assert.deepEqual(photoGridConfig(96), { cols: { base: 2, md: 4, xl: 8 }, density: "dense" });
 });
 
 test("grup foto diambil dari groupId, atau dari tahap bila groupId kosong", () => {

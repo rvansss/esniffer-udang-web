@@ -660,6 +660,7 @@
   "detail.end.bothDone": "Both tests ended.",
   "detail.end.keep": "Data already recorded is kept and can be downloaded.",
   "detail.end.pickFirst": "Choose a test first.",
+  "detail.end.disabledDone": "Both room- and cold-temperature tests are already complete.",
   "detail.back": "All batches",
   "detail.created": "Created {date}",
   "detail.loading": "Loading batch…",
